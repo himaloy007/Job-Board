@@ -15,7 +15,7 @@ class JobController extends Controller
      */
     public function index(Request $request): View
     {
-        $query = Job::latest();
+        $query = Job::withCount('comments')->latest();
 
         if ($request->boolean('high_value')) {
             $query->highValue();
@@ -55,7 +55,7 @@ class JobController extends Controller
      */
     public function show(Job $job): View
     {
-        $job->load('comments.commentable'); // Optimize comment loading if user relationship exists on comments, currently polymorphic so partial load
+        $job->load(['comments.user']);
 
         return view('jobs.show', [
             'job' => $job,

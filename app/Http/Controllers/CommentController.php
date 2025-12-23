@@ -19,6 +19,7 @@ class CommentController extends Controller
 
         $job->comments()->create([
             'body' => $request->string('body'),
+            'user_id' => $request->user()->id,
         ]);
 
         return back()->with('status', 'Comment added!');

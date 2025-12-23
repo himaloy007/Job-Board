@@ -12,7 +12,13 @@ class Comment extends Model
 
     protected $fillable = [
         'body',
+        'user_id',
     ];
+
+    public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     /**
      * Get the parent commentable model (user or job).
